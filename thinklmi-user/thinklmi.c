@@ -67,9 +67,13 @@ void thinklmi_get(int fd, char * argv2)
 void thinklmi_set(int fd, char * argv2, char* argv3)
 {
 	char setting_string[TLMI_GETSET_MAXLEN];
-        strncpy(setting_string, argv2, TLMI_SETTINGS_MAXLEN);
-	strcat(setting_string, ",");
-	strncat(setting_string, argv3, TLMI_SETTINGS_MAXLEN);
+
+	if (strlen(argv2) > TLMI_SETTINGS_MAXLEN ||
+	    strlen(argv3) > TLMI_SETTINGS_MAXLEN) {
+		perror("Input argument too long\n");
+		return;
+	}
+        snprintf(setting_string, sizeof(setting_string), "%s,%s", argv2, argv3);
 
 	if(ioctl(fd, THINKLMI_SET_SETTING, &setting_string) == -1) {
 	   perror("Unable to change setting");

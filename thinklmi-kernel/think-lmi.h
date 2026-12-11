@@ -5,7 +5,7 @@
 
 #include <linux/ioctl.h>
 
-#define TLMI_SETTINGS_MAXLEN 512
+#define TLMI_SETTINGS_MAXLEN 511
 #define TLMI_PWD_MAXLEN       64
 #define TLMI_PWDTYPE_MAXLEN   64
 #define TLMI_TPMTYPE_MAXLEN   64
@@ -16,7 +16,7 @@
  * Longest string should be in the set command: allow size of BIOS
  * option and choice
  */
-#define TLMI_GETSET_MAXLEN (TLMI_SETTINGS_MAXLEN + TLMI_SETTINGS_MAXLEN)
+#define TLMI_GETSET_MAXLEN (TLMI_SETTINGS_MAXLEN + TLMI_SETTINGS_MAXLEN + 2)
 
 #define THINKLMI_GET_SETTINGS        _IOR('T', 1, int *)
 #define THINKLMI_GET_SETTINGS_STRING _IOWR('T', 2, char *)
