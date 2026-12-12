@@ -1,4 +1,7 @@
 # thinklmi
+
+### Notice: This project should no longer be used. Please use the upstream firmware-attributes class instead
+
 Utility for easy access to BIOS WMI settings
 
 Note: ThinkLMI is now integrated upstream into the Linux kernel (5.17 onwards) using the firmware-attributes class.
